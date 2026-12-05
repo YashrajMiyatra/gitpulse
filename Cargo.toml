@@ -1,0 +1,36 @@
+[package]
+name = "gitpulse"
+version = "0.1.0"
+edition = "2021"
+authors = ["Yashraj Miyatra <yashrajmiyatra@gmail.com>"]
+description = "Blazing-fast Git repository intelligence CLI & TUI: code churn hotspots, bus factor, history bloat audit, and shareable SVG health cards."
+license = "MIT"
+repository = "https://github.com/YashrajMiyatra/gitpulse"
+readme = "README.md"
+keywords = ["git", "cli", "tui", "analytics", "developer-tools"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.28"
+ignore = "0.4"
+ratatui = "0.29"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+criterion = "0.5"
+tempfile = "3.13"
+
+[[bench]]
+name = "analyzer_bench"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            bin: gitpulse
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            bin: gitpulse
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bin: gitpulse.exe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - run: cargo build --release --target ${{ matrix.target }}
+      - name: Package artifact
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/${{ matrix.target }}/release/${{ matrix.bin }} dist/
+          tar -czvf gitpulse-${{ github.ref_name }}-${{ matrix.target }}.tar.gz -C dist ${{ matrix.bin }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: gitpulse-${{ github.ref_name }}-${{ matrix.target }}.tar.gz
