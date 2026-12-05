@@ -8,6 +8,10 @@
 
 > Built to answer the questions `git log` hides: *Which files break most often? What happens if one maintainer leaves? What giant binary from 2 years ago is bloating every `git clone`?*
 
+<p align="center">
+  <img src="./docs/gitpulse-card.svg" alt="GitPulse Repository Intelligence Card" width="760" />
+</p>
+
 ---
 
 ## ✨ Features
