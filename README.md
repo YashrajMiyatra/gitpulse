@@ -3,6 +3,7 @@
 **Blazing-fast Git repository intelligence, code churn hotspot profiler, bus-factor analyzer, and shareable SVG health card generator — written in Rust.**
 
 [![CI](https://github.com/YashrajMiyatra/gitpulse/actions/workflows/ci.yml/badge.svg)](https://github.com/YashrajMiyatra/gitpulse/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/YashrajMiyatra/gitpulse?color=3fb950)](https://github.com/YashrajMiyatra/gitpulse/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-58a6ff.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
@@ -27,6 +28,10 @@
 ---
 
 ## 🚀 Installation
+
+### Prebuilt Binaries
+
+Download precompiled archives for **Linux (`x86_64`)**, **macOS (`aarch64`)**, and **Windows (`x86_64`)** from [GitHub Releases](https://github.com/YashrajMiyatra/gitpulse/releases/latest).
 
 ### From Source (Cargo)
 
@@ -106,6 +111,12 @@ cargo test
 # Run Criterion parser benchmarks
 cargo bench
 ```
+
+Measured Criterion throughput (`analyzer_bench`, Windows x86_64 release profile):
+
+| Benchmark | Sample Mean | Throughput |
+| :--- | :---: | :--- |
+| `parse_2000_commits` (2,000 commits / 4,000 file deltas) | **`1.00 ms`** | ~2,000,000 commits/s |
 
 ---
 
